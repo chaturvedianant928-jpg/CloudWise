@@ -13,7 +13,7 @@ export const PROJECT_INFO = {
   problem: 2,
   section: "CSE 1",
   course: "Fundamental Cloud Computing (25VA302)",
-  githubRepo: "https://github.com/chaturvedianant928-jpg/cloudwise",
+  githubRepo: "https://github.com/chaturvedianant928-jpg/CloudWise",
 } as const;
 
 export const SYSTEM_PARAMETERS = {

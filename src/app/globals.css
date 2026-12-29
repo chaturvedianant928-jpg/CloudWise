@@ -1,18 +1,299 @@
 @import "tailwindcss";
 
 :root {
-  --background: #020617;
-  --foreground: #f1f5f9;
+  color-scheme: dark;
+  --cw-bg: #05080f;
+  --cw-surface: rgba(13, 18, 30, 0.72);
+  --cw-surface-solid: #0d121e;
+  --cw-border: rgba(255, 255, 255, 0.085);
+  --cw-border-specular: rgba(255, 255, 255, 0.14);
+  --cw-fg: #f1f5f9;
+  --cw-muted: #94a3b8;
+  --cw-accent: #6382ff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--cw-bg);
+  --color-foreground: var(--cw-fg);
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
+html {
+  background-color: #05080f;
+}
+
+/* Ultra-smooth multi-stop ambient light field behind liquid glass (zero banding lines) */
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background-color: #05080f;
+  background-image:
+    radial-gradient(115% 85% at 12% -10%, rgba(99, 130, 255, 0.13) 0%, rgba(99, 130, 255, 0.065) 26%, rgba(99, 130, 255, 0.022) 54%, rgba(5, 8, 15, 0) 88%),
+    radial-gradient(95% 80% at 88% 4%, rgba(56, 189, 248, 0.095) 0%, rgba(56, 189, 248, 0.045) 28%, rgba(56, 189, 248, 0.014) 56%, rgba(5, 8, 15, 0) 90%),
+    radial-gradient(100% 70% at 50% 108%, rgba(99, 130, 255, 0.065) 0%, rgba(99, 130, 255, 0.025) 36%, rgba(5, 8, 15, 0) 82%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--cw-fg);
+}
+
+/* Every button strictly single-line */
+button,
+[role="button"] {
+  white-space: nowrap;
+}
+
+/* Crisp data card (minimal frosted depth — keeps charts & tables razor-sharp) */
+.cw-card {
+  background-color: rgba(12, 17, 29, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 10px 30px -18px rgba(0, 0, 0, 0.72);
+}
+
+/* True Liquid Glass — used selectively on nav, sticky control rail, hero lens & dropdowns */
+.cw-glass-nav {
+  background-color: rgba(8, 12, 22, 0.68);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0.01) 55%,
+    rgba(8, 12, 22, 0) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 24px -16px rgba(0, 0, 0, 0.8);
+}
+
+.cw-glass-panel {
+  background-color: rgba(13, 18, 31, 0.62);
+  background-image: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0.018) 38%,
+    rgba(13, 18, 31, 0) 76%
+  );
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.03),
+    0 18px 44px -22px rgba(0, 0, 0, 0.85);
+}
+
+.cw-hero-surface {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(15, 21, 37, 0.62);
+  background-image:
+    radial-gradient(110% 130% at 0% 0%, rgba(99, 130, 255, 0.14) 0%, rgba(99, 130, 255, 0.05) 36%, rgba(15, 21, 37, 0) 76%),
+    linear-gradient(140deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.015) 42%, rgba(15, 21, 37, 0) 80%);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 20px 50px -24px rgba(0, 0, 0, 0.88);
+}
+
+.cw-subsurface {
+  background-color: rgba(5, 8, 15, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Primary action specular edge sheen */
+.cw-btn-primary {
+  background-color: #5271ff;
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0) 65%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 8px 20px -10px rgba(82, 113, 255, 0.65);
+  transition: background-color 140ms ease, box-shadow 140ms ease, transform 100ms ease;
+}
+.cw-btn-primary:hover {
+  background-color: #6382ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 10px 24px -10px rgba(99, 130, 255, 0.78);
+}
+.cw-btn-primary:active {
+  transform: scale(0.99);
+}
+
+/* Liquid Glass anchored dropdown popover + instant fg/bg gradient dissolve */
+@keyframes cwPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cw-popover {
+  background-color: rgba(13, 19, 32, 0.78);
+  background-image: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.02) 45%,
+    rgba(5, 8, 15, 0.28) 100%
+  );
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 22px 48px -14px rgba(0, 0, 0, 0.88);
+  transform-origin: top center;
+  transition:
+    opacity 125ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 125ms cubic-bezier(0.4, 0, 0.2, 1),
+    filter 125ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 125ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cw-popover[data-state="open"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0px);
+  pointer-events: auto;
+  animation: cwPopoverIn 130ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cw-popover[data-state="closed"] {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.985);
+  background-color: rgba(10, 14, 24, 0.36);
+  background-image: linear-gradient(
+    180deg,
+    rgba(241, 245, 249, 0.075) 0%,
+    rgba(13, 19, 32, 0.25) 50%,
+    rgba(5, 8, 15, 0.72) 100%
+  );
+  filter: blur(1.5px);
+  pointer-events: none;
+}
+
+/* Instant-feel smooth collapse drawer */
+.cw-collapse {
+  display: grid;
+  transition:
+    grid-template-rows 145ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 125ms cubic-bezier(0.4, 0, 0.2, 1),
+    margin-top 145ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cw-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.cw-collapse[data-open="false"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0 !important;
+  pointer-events: none;
+}
+
+.cw-collapse-inner {
+  overflow: hidden;
+  transition: transform 135ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cw-collapse[data-open="false"] .cw-collapse-inner {
+  transform: translateY(-4px);
+}
+
+select option {
+  background-color: #0d121e;
+  color: #f1f5f9;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.36);
+}
+
+/* Clean PDF export — disables glass blur for razor-sharp print vectors */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .print-card,
+  .cw-card,
+  .cw-glass-panel,
+  .cw-hero-surface {
+    background: #f8fafc !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+  .print-card *,
+  .cw-card *,
+  .cw-hero-surface * {
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+  .cw-subsurface {
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+  .print-card thead,
+  .cw-card thead {
+    background-color: #e2e8f0 !important;
+  }
+  .print-text-dark {
+    color: #0f172a !important;
+  }
+  .print-muted {
+    color: #475569 !important;
+  }
+  .recharts-text {
+    fill: #334155 !important;
+  }
 }
